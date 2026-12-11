@@ -102,3 +102,6 @@ Pedido do dono: parecer jogo de peças "de verdade" (salas fechadas, câmera atr
 - **Fontes**: Oswald + Nunito (offline em `www/fonts`, licença OFL).
 - **Testes**: `node tests/v4-test.js` (todas as fases, câmera, chefão até os créditos), `tests/online-test.js` (agora também com o chefão online), `tests/solo-test.js`.
 - **Não conferido**: o visual 3D não pôde ser visto daqui (sem navegador com WebGL). Vale abrir no PC e no celular e ajustar luz/cores dos temas em `THEMES` se algo ficar escuro ou estourado.
+
+## v4.1 (11 dez): bonecos antigos de volta
+O dono achou a v4 pior, principalmente os personagens ("tava bonitinho antes"). Voltaram os bonecos da v2/v3 (Pão-man, Macarrão, fantasma e Mal), agora com material de plástico brilhante (`TOY(c)`), e entrou uma luz suave vinda da câmera (`fill`) pra eles não ficarem escuros. Câmera livre, salas, fases 4–5 e chefão continuam. Esperando o dono dizer o que mais da v4 quer manter ou desfazer.
