@@ -78,3 +78,13 @@ Tudo num arquivo. Seções marcadas com `/* ---------- nome ---------- */`:
 ## Arquivos de trabalho que não estão aqui
 
 - Imagens de referência das salas e folhas de sprites geradas durante a análise (dá pra refazer com `tools/convert_rooms.py` e o `jogo.json` do repositório original).
+
+## v3 (Dec 11): toy-room look, landscape only
+- Camera: low third-person view from behind (`follow()`: height d*.5, back d*.86, looks at y .7; FOV 50; d is 8.2 on wide screens).
+- Walls are 1.55x taller (`WALLY`); bun walls 1.25x more. `inst()` takes a y scale as the 4th item of each entry.
+- Cutaway: `cutInit()`/`updCut()` sink the wall cells between the camera and each hero (up to 5 cells south) to 22% height, smoothly.
+- `roomShell()` builds the kitchen around the maze: tiled back wall with blue band and windows, side walls, wooden counter, shelves with jars, a giant fork, a plate stack. Background and fog are warm cream.
+- Contact shadows: `blob()` discs under heroes and enemies. `collectMats()` skips materials without emissive (the discs).
+- Phones: play is landscape only. In portrait the game pauses and shows "Vira o celular de lado pra jogar" (not in online mode, so the host keeps the match going). `landscape()` asks for fullscreen and an orientation lock when a level starts; browsers may refuse it, which is fine.
+- tests/sim.js now emulates a phone in landscape (844x390).
+- Not checked: how it looks on a real screen (no browser here). Things to watch: whether the cutaway hides enough, whether the back wall feels too close, fps on weak phones.

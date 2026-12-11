@@ -13,7 +13,7 @@ function makeGame(name,roomNS,mobile){
  const els={};const $=s=>els[s]||(els[s]=makeEl(s));let raf=null;const store={};
  const win={};
  const ctx={console,Math,JSON,Date,Promise,Set,Map,Array,Object,Number,String,Error,TypeError,isFinite,Int32Array,Float32Array,Uint16Array,Uint32Array,Uint8Array,Int8Array,Int16Array,Uint8ClampedArray,Float64Array,ArrayBuffer,DataView,WeakMap,Symbol,setTimeout,clearTimeout,setInterval:()=>0,clearInterval(){},
-  devicePixelRatio:2,innerWidth:mobile?390:1280,innerHeight:mobile?844:720,
+  devicePixelRatio:2,innerWidth:mobile?844:1280,innerHeight:mobile?390:720,
   matchMedia:()=>({matches:mobile}),addEventListener(){},localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>{store[k]=v;}},
   requestAnimationFrame:f=>{raf=f;},performance:{now:()=>T},navigator:{getGamepads:()=>[]},
   document:{querySelector:$,createElement:()=>makeEl('canvas'),body:makeEl('body')}};
