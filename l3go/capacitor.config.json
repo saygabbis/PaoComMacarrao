@@ -1,0 +1,7 @@
+{
+  "appId": "com.gabedufulvio.paocommacarrao",
+  "appName": "Pão com Macarrão L3GO",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "plugins": {}
+}

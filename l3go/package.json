@@ -1,0 +1,31 @@
+{
+  "name": "pao-com-macarrao-l3go",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Remake em pecinhas de plástico do Pão com Macarrão (Gabedu e Fulvio).",
+  "main": "electron/main.js",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "test": "node tests/solo-test.js && node tests/online-test.js",
+    "serve": "npx http-server www -p 8080 -c-1",
+    "pc": "npm run build && electron .",
+    "exe": "npm run build && electron-builder --win portable nsis",
+    "android:init": "npm run build && npx cap add android",
+    "android:sync": "npm run build && npx cap sync android",
+    "apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
+  },
+  "build": {
+    "appId": "com.gabedufulvio.paocommacarrao",
+    "productName": "Pão com Macarrão L3GO",
+    "files": ["electron/**", "www/**", "package.json"],
+    "directories": { "output": "release" },
+    "win": { "target": ["portable", "nsis"] }
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/core": "^6.1.0",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.0"
+  }
+}
