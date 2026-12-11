@@ -43,6 +43,13 @@ const tick=async(n=1)=>{for(let i=0;i<n;i++){A.step(16.7);B.step(16.7);await new
  console.log('after finish',A.g().state,B.g().state,B.$('#doneBest').textContent);
  A.$('#bNext').onclick();await tick(20);
  console.log('next level',A.g().state,B.g().state,A.g().LV,B.g().LV);
+ // final boss online
+ EV("save.unlocked=6;startLevel(5);players.forEach(p=>p.hp=99)",A);await tick(30);
+ console.log('boss lvl',A.g().LV,B.g().LV,'guest has boss',EV('!!boss',B));
+ await tick(300);console.log('boss host',EV('boss.pos.x.toFixed(1)+","+boss.pos.z.toFixed(1)+" "+boss.st',A),'guest',EV('boss.pos.x.toFixed(1)+","+boss.pos.z.toFixed(1)+" "+boss.st',B),'bshots',EV('bossShots.length',A),EV('net.bsM.size',B),'rings',EV('bossFx.length',A),EV('net.rings.filter(m=>m.visible).length',B));
+ EV("boss.hp=20;boss.n=3;boss.st='idle';boss.t=0",A);await tick(120);console.log('minions host/guest',EV('enemies.length',A),EV('enemies.length',B),'hp',EV('boss.hp',A),EV('boss.hp',B),'bar',B.$('#bossHp').style.width);
+ EV("bossHit({pos:boss.pos.clone(),dmg:999})",A);await tick(20);console.log('freed host/guest',EV('boss.freed',A),EV('boss.freed',B),'enemies',EV('enemies.length',A),EV('enemies.length',B));
+ await tick(220);await new Promise(r=>setTimeout(r,900));await tick(20);console.log('end states',A.g().state,B.g().state);
  // guest leaves
  B.$('#bQuit').onclick();await tick(10);
  console.log('guest left: host coop',A.g().coop,'guest state',B.g().state,'host net peer',A.g().net&&A.g().net.peer);

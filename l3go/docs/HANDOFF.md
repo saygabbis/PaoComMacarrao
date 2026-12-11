@@ -88,3 +88,17 @@ Tudo num arquivo. Seções marcadas com `/* ---------- nome ---------- */`:
 - Phones: play is landscape only. In portrait the game pauses and shows "Vira o celular de lado pra jogar" (not in online mode, so the host keeps the match going). `landscape()` asks for fullscreen and an orientation lock when a level starts; browsers may refuse it, which is fine.
 - tests/sim.js now emulates a phone in landscape (844x390).
 - Not checked: how it looks on a real screen (no browser here). Things to watch: whether the cutaway hides enough, whether the back wall feels too close, fps on weak phones.
+
+## v4 (11 dez): jogo completo, visual adulto, câmera livre
+Pedido do dono: parecer jogo de peças "de verdade" (salas fechadas, câmera atrás, nada infantil), câmera controlável, música que não fica em loop, jogo completo até o chefão. Continua valendo: nada de nome, logo ou bonequinho oficial da LEGO, nem personagens, fases, músicas ou arte copiados de outros jogos.
+
+- **Visual** (`render.js`/`look.js` dentro do template): saída sRGB + ACES, `MeshStandardMaterial` via `mat(c,{rough,metal,env,emissive,emi,...})`, ambiente PMREM gerado (`makeEnv`), helper `LIN()` para cores lineares. Seis temas em `THEMES` (cozinha, porão, oficina, despensa, sala de jantar, chapa) com piso, parede, névoa, luz e móveis próprios. Lustres com pool de luzes pontuais (`addLamp`/`updLamps`, 2 no celular, 4 no PC). Paredes instanciadas com cor por vértice (`wallGeo`), sala fechada ao redor (`roomShell`) com móveis de peça (`deco`).
+- **Personagens**: `figure()` novo (Pão-man de jaqueta jeans, Macarrão de jaqueta verde), fantasma translúcido com olho que brilha, Mal com chifre e olho laranja.
+- **Câmera** (`cam.js`): órbita livre em volta do herói. PC: arrastar o mouse, roda pra zoom, Z/X giram, C reseta. Tela dividida: vírgula/ponto (P1) e Q/E (P2). Controle: analógico direito, botão 11 reseta. Celular: arrastar no lado direito da tela (`#lookZone`). Movimento é relativo à câmera (`toWorld`). Paredes entre câmera e herói afundam (`updCut`). Tremida em `shake`.
+- **Fases** (`tools/build.py`): 1–5 do jogo original (FASE 1–4 e fase5) + arena final autoral (`BOSS_ARENA`, letra `B` = chefão). Campo `theme` em cada fase.
+- **Chefão** (`boss.js`): Anburgão Possuído, hambúrguer gigante de peças. Ataques: pisão com aviso no chão, rajada de sementes, investida (bate na parede e fica tonto, leva dano dobrado), invoca Mals a partir da fase 2 de vida. Ao zerar a vida fica livre e vai pros créditos (`finish(true)` → `toEnd()`).
+- **Música** (`music.js`): gerada ao vivo, com seções que se alternam (intro/A/B/ponte) e frases que variam, então não repete igual. Faixas: menu, uma por tema, chefão e "livre". É trilha original no clima do tema do menu do jogo antigo; a melodia original não foi copiada porque não deu pra confirmar a autoria.
+- **Online**: o snapshot agora leva o chefão (`bo`), os tiros dele (`bs`), os anéis (`bf`) e o tipo de cada inimigo (pra criar os Mals invocados no convidado). `bossDown` (host) chama `bossFreeFx` (visual, roda nos dois lados).
+- **Fontes**: Oswald + Nunito (offline em `www/fonts`, licença OFL).
+- **Testes**: `node tests/v4-test.js` (todas as fases, câmera, chefão até os créditos), `tests/online-test.js` (agora também com o chefão online), `tests/solo-test.js`.
+- **Não conferido**: o visual 3D não pôde ser visto daqui (sem navegador com WebGL). Vale abrir no PC e no celular e ajustar luz/cores dos temas em `THEMES` se algo ficar escuro ou estourado.
